@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기말고사 A등급 계산기</title>
+<style>
+  :root { font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif; color:#202536; background:#f4f6fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:24px 14px 40px; }
+  main { max-width:980px; margin:auto; }
+  header { background:#243b70; color:white; padding:26px 24px; border-radius:18px; }
+  h1 { margin:0 0 8px; font-size:clamp(24px,4vw,34px); }
+  header p { margin:0; line-height:1.6; opacity:.92; }
+  .panel { background:white; border-radius:16px; padding:20px; margin-top:18px; box-shadow:0 5px 20px #26365b10; }
+  .settings { display:flex; gap:14px; flex-wrap:wrap; align-items:end; }
+  label { display:block; font-size:13px; font-weight:700; color:#596176; margin-bottom:6px; }
+  input { width:100%; border:1px solid #d8ddeb; border-radius:9px; padding:10px; font:inherit; background:white; }
+  .setting { width:170px; }
+  .hint { font-size:13px; color:#657087; line-height:1.6; }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; min-width:720px; }
+  th,td { padding:11px 9px; border-bottom:1px solid #edf0f5; text-align:center; }
+  th { font-size:13px; color:#596176; background:#f8f9fc; }
+  td:first-child { font-weight:700; }
+  td input { min-width:76px; text-align:center; }
+  .result { font-weight:800; color:#1e579d; }
+  .impossible { color:#c04444; }
+  .badge { display:inline-block; border-radius:99px; padding:4px 9px; font-size:12px; font-weight:800; background:#e8f5ed; color:#247447; }
+  .badge.no { background:#fff0ed; color:#b33b30; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  button { border:0; border-radius:10px; padding:11px 16px; font:inherit; font-weight:700; cursor:pointer; }
+  .primary { background:#294b88; color:white; }
+  .secondary { background:#edf1f8; color:#34415c; }
+  .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+  .card { background:#f7f9fd; border-radius:12px; padding:15px; }
+  .card strong { display:block; font-size:24px; margin-top:5px; }
+  .foot { margin-top:16px; font-size:12px; color:#7a8293; line-height:1.6; }
+  @media(max-width:560px){ body{padding:14px 9px 28px}.panel{padding:14px}header{padding:21px 18px} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>📚 기말고사 A등급 계산기</h1>
+  <p>과목별 반영 점수를 입력하면 목표 등급에 필요한 기말고사 점수를 계산해요.<br>기본 목표는 89.5점, 기말 목표 확인은 90점으로 설정되어 있어요.</p>
+</header>
+
+<section class="panel">
+  <div class="settings">
+    <div class="setting">
+      <label for="target">최종 목표 점수</label>
+      <input id="target" type="number" min="0" max="100" step="0.1" value="89.5">
+    </div>
+    <div class="setting">
+      <label for="examWish">희망 기말 점수</label>
+      <input id="examWish" type="number" min="0" max="100" step="1" value="90">
+    </div>
+  </div>
+  <p class="hint">‘현재 확보 점수’에는 중간고사와 수행평가를 반영한 점수의 합계를 입력하세요. 예를 들어 국어는 65.7점입니다. ‘기말 비율’은 전체 성적에서 기말고사가 차지하는 비율(%)이에요.</p>
+</section>
+
+<section class="panel">
+  <h2 style="margin-top:0">과목별 계산</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>과목</th><th>현재 확보 점수</th><th>기말 비율(%)</th><th>목표 달성에 필요한 기말 점수</th><th>희망 점수로 목표 달성?</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="actions">
+    <button class="primary" id="add">＋ 과목 추가</button>
+    <button class="secondary" id="reset">기본값으로 되돌리기</button>
+  </div>
+  <p class="foot">※ 계산식: (최종 목표 점수 − 현재 확보 점수) ÷ 기말 반영 비율. 필요한 점수는 소수점이 있으면 올림해 정수로 표시합니다. 100점을 넘어야 하면 현재 설정으로는 목표 달성이 어려워요.</p>
+</section>
+
+<section class="panel">
+  <h2 style="margin-top:0">전체 요약</h2>
+  <div class="summary">
+    <div class="card">A 목표를 달성할 수 있는 과목<strong id="possible">0 / 0</strong></div>
+    <div class="card">희망 기말 점수<strong id="wish">90점</strong></div>
+    <div class="card">희망 점수로 A 가능한 과목<strong id="wishCount">0 / 0</strong></div>
+  </div>
+  <p class="foot">이 계산기는 입력한 점수와 반영 비율을 기준으로 예상 점수를 계산하는 도구입니다. 학교의 실제 반올림·등급 산정 규정이 다르면 결과도 달라질 수 있어요.</p>
+</section>
+</main>
+<script>
+const defaults = [
+  ["국어",65.7,30],["수학",63.25,35],["영어",68.8,30],["사회",50,40],
+  ["과학",68.8,30],["기술가정",60,40],["도덕","",40],["한문",60,40]
+];
+const tbody = document.getElementById('rows');
+function addRow(name="", current="", weight=40) {
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+    <td><input aria-label="과목명" value="${name}" placeholder="과목명"></td>
+    <td><input aria-label="현재 확보 점수" type="number" min="0" max="100" step="0.01" value="${current}" placeholder="입력"></td>
+    <td><input aria-label="기말 비율" type="number" min="0" max="100" step="1" value="${weight}"></td>
+    <td class="result">-</td><td class="status">-</td>`;
+  tr.querySelectorAll('input').forEach(el=>el.addEventListener('input',calculate));
+  tbody.appendChild(tr); calculate();
+}
+function loadDefaults(){tbody.innerHTML='';defaults.forEach(r=>addRow(...r));}
+function calculate(){
+  const target=Number(document.getElementById('target').value);
+  const wish=Number(document.getElementById('examWish').value);
+  let can=0, wishCan=0, total=0;
+  [...tbody.rows].forEach(tr=>{
+    const inputs=tr.querySelectorAll('input');
+    const name=inputs[0].value.trim();
+    const current=inputs[1].value===''?NaN:Number(inputs[1].value);
+    const weight=Number(inputs[2].value);
+    const result=tr.cells[3], status=tr.cells[4];
+    if(!name || !Number.isFinite(current) || !Number.isFinite(weight) || weight<=0 || current<0 || weight>100){
+      result.textContent='입력 필요'; result.className='result'; status.textContent='-'; status.className='status'; return;
+    }
+    total++;
+    const required=(target-current)/(weight/100);
+    if(required<=0){result.textContent='0점'; result.className='result'; can++;}
+    else if(required>100){result.textContent='100점 초과'; result.className='result impossible';}
+    else {const rounded=Math.ceil(required-1e-9); result.textContent=rounded+'점'; result.className='result'; can++;}
+    const finalAtWish=current+wish*(weight/100);
+    if(finalAtWish+1e-9>=target){status.innerHTML='<span class="badge">달성 가능</span>';wishCan++;}
+    else status.innerHTML='<span class="badge no">부족</span>';
+  });
+  document.getElementById('possible').textContent=can+' / '+total;
+  document.getElementById('wish').textContent=wish+'점';
+  document.getElementById('wishCount').textContent=wishCan+' / '+total;
+}
+document.getElementById('target').addEventListener('input',calculate);
+document.getElementById('examWish').addEventListener('input',calculate);
+document.getElementById('add').addEventListener('click',()=>addRow());
+document.getElementById('reset').addEventListener('click',loadDefaults);
+loadDefaults();
+</script>
+</body>
+</html>
