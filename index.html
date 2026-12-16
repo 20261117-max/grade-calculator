@@ -1,98 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GRADE UP | 성적 계산기</title>
+<meta name="theme-color" content="#11152f">
+<title>GRADE UP | 나만의 성적 계산기</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#202536;background:#f4f6fb}
-*{box-sizing:border-box}body{margin:0;padding:24px 14px 40px}main{max-width:980px;margin:auto}
-header{background:linear-gradient(120deg,#1d2d59,#57418d);color:white;padding:28px 24px;border-radius:18px}
-h1{margin:0 0 8px;font-size:clamp(25px,4vw,35px)}header p{margin:0;line-height:1.6;opacity:.94}
-.panel{background:white;border-radius:16px;padding:20px;margin-top:18px;box-shadow:0 5px 20px #26365b10}
-.settings{display:flex;gap:14px;flex-wrap:wrap;align-items:end}.setting{width:180px}
-label{display:block;font-size:13px;font-weight:700;color:#596176;margin-bottom:6px}
-input{width:100%;border:1px solid #d8ddeb;border-radius:9px;padding:10px;font:inherit;background:white}
-.hint{font-size:13px;color:#657087;line-height:1.6}.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:11px 9px;border-bottom:1px solid #edf0f5;text-align:center}
-th{font-size:13px;color:#596176;background:#f8f9fc}td:first-child input{min-width:110px}
-td input{min-width:76px;text-align:center}.result{font-weight:800;color:#1e579d}
-.impossible{color:#c04444}.badge{display:inline-block;border-radius:99px;padding:4px 9px;font-size:12px;font-weight:800;background:#e8f5ed;color:#247447}
-.badge.no{background:#fff0ed;color:#b33b30}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-button{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}
-.primary{background:#294b88;color:white}.secondary{background:#edf1f8;color:#34415c}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.card{background:#f7f9fd;border-radius:12px;padding:15px}.card strong{display:block;font-size:24px;margin-top:5px}
-.foot{margin-top:16px;font-size:12px;color:#7a8293;line-height:1.6}
-.privacy{background:#eef7f2;color:#276144;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.6;margin-top:14px}
-@media(max-width:560px){body{padding:14px 9px 28px}.panel{padding:14px}header{padding:21px 18px}}
+:root{--bg:#0d1024;--panel:#171b38;--panel2:#20264a;--line:#30385f;--text:#f5f6ff;--muted:#aeb5d4;--purple:#9b8cff;--cyan:#67d9e8;--good:#70dfb0;--bad:#ff929e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#25204c 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,"Noto Sans KR",system-ui,-apple-system,sans-serif;min-height:100vh}
+.wrap{max-width:1050px;margin:auto;padding:34px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{font-weight:900;letter-spacing:2px;font-size:22px}.brand span{color:var(--purple)}.privacy{font-size:12px;color:var(--good);border:1px solid #326b60;padding:7px 11px;border-radius:99px}
+.hero{margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(28px,5vw,42px);margin:9px 0}.hero p{color:var(--muted);line-height:1.7;margin:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 15px;border-radius:12px;font-weight:750;cursor:pointer}.btn:hover{filter:brightness(1.15)}.btn.primary{background:linear-gradient(120deg,#7969ed,#a18aff);border:0;color:white}.btn.danger{color:#ffb3bc}
+.subject{background:linear-gradient(145deg,#191e3d,#141831);border:1px solid var(--line);border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 12px 30px #05071455}.subject-head{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}.subject-name{font-size:19px;font-weight:850;min-width:0;flex:1}.subject-name input{font-size:19px;font-weight:850;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text);width:100%;padding:8px 2px;outline:none}
+.assessments{display:grid;gap:9px}.assessment{display:grid;grid-template-columns:minmax(120px,1.4fr) repeat(3,minmax(90px,.8fr)) 38px;gap:9px;align-items:end;background:#ffffff06;padding:11px;border:1px solid #ffffff0c;border-radius:13px}.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 6px 2px}.field input{width:100%;min-width:0;background:#0d122a;border:1px solid #343d66;color:var(--text);padding:10px;border-radius:9px;font-size:14px;outline:none}.field input:focus{border-color:var(--purple);box-shadow:0 0 0 2px #9b8cff22}.remove{height:38px;width:38px;border:1px solid #543b57;background:#2b1b35;color:#ffb4c1;border-radius:9px;cursor:pointer;font-size:18px}
+.subject-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.small{font-size:12px;color:var(--muted)}.results{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.result{background:#0e142b;border:1px solid #30385f;border-radius:13px;padding:13px}.result .label{font-size:11px;color:var(--muted)}.result strong{display:block;font-size:23px;margin-top:5px}.result em{font-size:11px;color:var(--muted);font-style:normal}.status{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.6}.status.good{color:var(--good)}.status.bad{color:var(--bad)}
+.settings{display:flex;gap:12px;align-items:end;flex-wrap:wrap;background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:16px;margin:20px 0}.settings .field{width:180px;max-width:100%}.settings .field input{font-size:16px}
+.footer{color:#8e96bb;font-size:12px;text-align:center;margin-top:30px;line-height:1.7}
+@media(max-width:680px){.wrap{padding:24px 13px 45px}.assessment{grid-template-columns:1fr 1fr 1fr 1fr;gap:7px}.assessment .field:first-child{grid-column:span 2}.assessment .remove{grid-column:4;grid-row:1;justify-self:end}.results{grid-template-columns:1fr}.subject{padding:15px}.top{align-items:flex-start}}
 </style>
 </head>
-<body><main>
-<header>
-<h1>📚 GRADE UP</h1>
-<p>나의 성적, 나의 목표, 나의 성장.<br>평가 방식과 반영 비율을 직접 설정하고 목표 점수를 계산해 보세요.</p>
-</header>
-<section class="panel">
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">GRADE <span>UP</span></div><div class="privacy">🔒 입력한 성적은 이 기기에서만 계산돼요</div></header>
+<section class="hero"><div class="eyebrow">SMART GRADE CALCULATOR</div><h1>내 성적, 똑똑하게 계산하기</h1><p>과목마다 다른 평가 방식도 문제없어요.<br>평가 항목·점수·만점·반영 비율을 직접 입력하면 자동으로 계산해요.</p></section>
 <div class="settings">
-<div class="setting"><label for="target">최종 목표 점수</label><input id="target" type="number" min="0" max="100" step="0.1" value="89.5"></div>
-<div class="setting"><label for="examWish">가정할 시험 점수</label><input id="examWish" type="number" min="0" max="100" step="1" value="90"></div>
+ <div class="field"><label for="goal">목표 총점</label><input id="goal" type="number" min="0" max="100" step="0.1" value="89.5"></div>
+ <div class="small">각 과목의 평가 비율 합계는 100%가 되어야 해요.</div>
 </div>
-<p class="hint">과목명, 이미 받은 평가 점수의 반영점수 합계, 앞으로 볼 시험의 반영 비율을 입력하세요. 아래 표는 모든 사용자에게 비어 있는 기본 양식으로 표시됩니다.</p>
-<div class="privacy">🔒 개인정보 안내: 이 계산기는 입력한 성적을 외부 서버로 전송하지 않습니다. 이 페이지에는 제작자의 개인 성적이 미리 입력되어 있지 않습니다. 다만 공용 컴퓨터에서는 사용 후 입력 내용을 지워 주세요.</div>
-</section>
-<section class="panel">
-<h2 style="margin-top:0">과목별 계산</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>과목</th><th>현재 확보 점수</th><th>앞으로 볼 시험 반영 비율(%)</th><th>목표 달성에 필요한 시험 점수</th><th>가정 점수로 목표 달성?</th></tr></thead>
-<tbody id="rows"></tbody></table></div>
-<div class="actions"><button class="primary" id="add">＋ 과목 추가</button><button class="secondary" id="reset">입력 내용 지우기</button></div>
-<p class="foot">현재 확보 점수는 이미 치른 평가들의 반영점수를 합한 값입니다. 필요한 점수는 소수점이 있으면 올림해 정수로 표시합니다. 100점을 초과하면 입력한 조건으로 목표 달성이 어렵습니다.</p>
-</section>
-<section class="panel">
-<h2 style="margin-top:0">전체 요약</h2><div class="summary">
-<div class="card">목표 달성이 가능한 과목<strong id="possible">0 / 0</strong></div>
-<div class="card">가정한 시험 점수<strong id="wish">90점</strong></div>
-<div class="card">가정 점수로 목표 가능한 과목<strong id="wishCount">0 / 0</strong></div>
+<div class="toolbar"><button class="btn primary" id="addSubject">＋ 과목 추가</button><button class="btn" id="reset">↻ 전체 초기화</button></div>
+<div id="subjects"></div>
+<div class="footer">GRADE UP · 성적 데이터는 서버로 전송되지 않고 현재 브라우저 안에서만 계산됩니다.<br>브라우저 데이터를 지우거나 다른 기기를 사용하면 입력 내용이 유지되지 않을 수 있어요.</div>
 </div>
-<p class="foot">학교별 반올림·등급 산정 규정이 다를 수 있으므로 실제 성적 처리 기준도 확인하세요.</p>
+<template id="subjectTemplate">
+<section class="subject">
+ <div class="subject-head"><div class="subject-name"><input class="subjectTitle" placeholder="과목 이름 (예: 수학)" aria-label="과목 이름"></div><button class="btn danger deleteSubject">과목 삭제</button></div>
+ <div class="assessments"></div>
+ <div class="subject-actions"><button class="btn addAssessment">＋ 평가 항목 추가</button><span class="small">점수를 아직 모르면 비워 두세요.</span></div>
+ <div class="results">
+  <div class="result"><div class="label">현재 확보한 점수</div><strong class="secured">0점</strong><em>입력한 평가 점수의 반영 점수 합계</em></div>
+  <div class="result"><div class="label">남은 평가 반영 비율</div><strong class="remaining">0%</strong><em>점수가 비어 있는 항목의 비율</em></div>
+  <div class="result"><div class="label">목표 달성에 필요한 남은 평균</div><strong class="needed">-</strong><em>남은 평가에서 필요한 평균 점수</em></div>
+ </div>
+ <div class="status">평가 항목을 입력해 주세요.</div>
 </section>
-</main>
+</template>
+<template id="assessmentTemplate">
+<div class="assessment">
+ <div class="field"><label>평가 항목 이름</label><input class="assessmentName" placeholder="예: 중간고사"></div>
+ <div class="field"><label>받은 점수</label><input class="score" type="number" min="0" step="any" placeholder="미입력"></div>
+ <div class="field"><label>만점</label><input class="maxScore" type="number" min="0.01" step="any" value="100"></div>
+ <div class="field"><label>반영 비율 (%)</label><input class="weight" type="number" min="0" max="100" step="any" placeholder="예: 30"></div>
+ <button class="remove" title="평가 항목 삭제" aria-label="평가 항목 삭제">×</button>
+</div>
+</template>
 <script>
-const tbody=document.getElementById('rows');
-function addRow(name='',current='',weight=''){
- const tr=document.createElement('tr');
- const safeName=String(name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- tr.innerHTML=`<td><input aria-label="과목명" value="${safeName}" placeholder="예: 국어"></td>
- <td><input aria-label="현재 확보 점수" type="number" min="0" max="100" step="0.01" value="${current}" placeholder="입력"></td>
- <td><input aria-label="시험 반영 비율" type="number" min="0" max="100" step="1" value="${weight}" placeholder="입력"></td>
- <td class="result">입력 대기</td><td class="status">-</td>`;
- tr.querySelectorAll('input').forEach(el=>el.addEventListener('input',calculate));tbody.appendChild(tr);calculate();
+const subjects=document.getElementById('subjects'), st=document.getElementById('subjectTemplate'), at=document.getElementById('assessmentTemplate');
+function num(v){return v.trim()===''?null:Number(v)}
+function addAssessment(card, name='', score='', max='100', weight=''){
+ const row=at.content.firstElementChild.cloneNode(true);
+ row.querySelector('.assessmentName').value=name;row.querySelector('.score').value=score;row.querySelector('.maxScore').value=max;row.querySelector('.weight').value=weight;
+ row.querySelectorAll('input').forEach(x=>x.addEventListener('input',()=>calculate(card)));
+ row.querySelector('.remove').addEventListener('click',()=>{row.remove();calculate(card)});
+ card.querySelector('.assessments').append(row);calculate(card);
 }
-function clearRows(){tbody.innerHTML='';for(let i=0;i<3;i++)addRow();}
-function calculate(){
- const target=Number(document.getElementById('target').value),wish=Number(document.getElementById('examWish').value);
- let can=0,wishCan=0,total=0;
- [...tbody.rows].forEach(tr=>{
-  const ins=tr.querySelectorAll('input'),name=ins[0].value.trim(),cur=ins[1].value===''?NaN:Number(ins[1].value),weight=ins[2].value===''?NaN:Number(ins[2].value);
-  const result=tr.cells[3],status=tr.cells[4];
-  if(!name||!Number.isFinite(cur)||!Number.isFinite(weight)||weight<=0||weight>100||cur<0||cur>100){
-   result.textContent='입력 대기';result.className='result';status.textContent='-';status.className='status';return;
-  }
-  total++;const required=(target-cur)/(weight/100);
-  if(required<=0){result.textContent='0점';result.className='result';can++;}
-  else if(required>100){result.textContent='100점 초과';result.className='result impossible';}
-  else{result.textContent=Math.ceil(required-1e-9)+'점';result.className='result';can++;}
-  if(cur+wish*(weight/100)+1e-9>=target){status.innerHTML='<span class="badge">달성 가능</span>';wishCan++;}
-  else status.innerHTML='<span class="badge no">부족</span>';
+function addSubject(){
+ const card=st.content.firstElementChild.cloneNode(true);
+ card.querySelector('.subjectTitle').addEventListener('input',()=>calculate(card));
+ card.querySelector('.addAssessment').addEventListener('click',()=>addAssessment(card));
+ card.querySelector('.deleteSubject').addEventListener('click',()=>card.remove());
+ subjects.append(card);
+ addAssessment(card);addAssessment(card);calculate(card);
+}
+function calculate(card){
+ const rows=[...card.querySelectorAll('.assessment')],goal=num(document.getElementById('goal').value)??89.5;
+ let secured=0,remaining=0,totalWeight=0,invalid='';
+ rows.forEach((r,i)=>{
+  const score=num(r.querySelector('.score').value),max=num(r.querySelector('.maxScore').value),w=num(r.querySelector('.weight').value);
+  if(w!==null){if(w<0||w>100)invalid='반영 비율은 0~100 사이로 입력해 주세요.';totalWeight+=w}
+  if(max===null||max<=0)invalid='만점은 0보다 크게 입력해 주세요.';
+  if(score!==null){
+   if(score<0||max===null||score>max)invalid='받은 점수는 0점 이상, 만점 이하여야 해요.';
+   else if(w!==null&&w>=0&&max>0)secured+=(score/max)*w;
+  }else if(w!==null&&w>=0){remaining+=w}
  });
- document.getElementById('possible').textContent=can+' / '+total;
- document.getElementById('wish').textContent=wish+'점';
- document.getElementById('wishCount').textContent=wishCan+' / '+total;
+ const sec=card.querySelector('.secured'),rem=card.querySelector('.remaining'),need=card.querySelector('.needed'),status=card.querySelector('.status');
+ sec.textContent=secured.toFixed(2).replace(/\.?0+$/,'')+'점';rem.textContent=remaining.toFixed(2).replace(/\.?0+$/,'')+'%';
+ if(invalid){need.textContent='확인 필요';status.className='status bad';status.textContent=invalid;return}
+ if(Math.abs(totalWeight-100)>0.001){need.textContent='-';status.className='status bad';status.textContent=`반영 비율 합계가 ${totalWeight.toFixed(2)}%예요. 총 100%가 되도록 입력해 주세요.`;return}
+ if(remaining<=0.00001){need.textContent='-';status.className='status';status.textContent='모든 평가 점수가 입력됐어요.';return}
+ const required=(goal-secured)/remaining*100;
+ if(required<=0){need.textContent='0점';status.className='status good';status.textContent=`현재 확보한 점수만으로 목표 ${goal}점을 달성했어요!`;}
+ else if(required>100){need.textContent=required.toFixed(2)+'점';status.className='status bad';status.textContent=`목표 ${goal}점을 달성하려면 남은 평가 평균이 ${required.toFixed(2)}점 필요해요. 100점을 넘어 달성이 어려울 수 있어요.`;}
+ else{need.textContent=required.toFixed(2)+'점';status.className='status good';status.textContent=`목표 ${goal}점을 위해 비어 있는 평가에서 평균 ${required.toFixed(2)}점이 필요해요.`;}
 }
-document.getElementById('target').addEventListener('input',calculate);
-document.getElementById('examWish').addEventListener('input',calculate);
-document.getElementById('add').addEventListener('click',()=>addRow());
-document.getElementById('reset').addEventListener('click',clearRows);
-clearRows();
-</script></body></html>
+document.getElementById('addSubject').addEventListener('click',addSubject);
+document.getElementById('goal').addEventListener('input',()=>document.querySelectorAll('.subject').forEach(c=>calculate(c)));
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('입력한 과목과 점수를 모두 지울까요?')){subjects.innerHTML='';addSubject();}});
+addSubject();
+</script>
+</body>
+</html>
